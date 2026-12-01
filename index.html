@@ -1,17 +1,1034 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Mon portfolio — BTS SIO</title>
-	<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dean Tartag — Portfolio | Technicien Support IT, Systèmes & Réseaux (BTS SIO SISR)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060B19',
+                            900: '#0B1221',
+                            800: '#131C31',
+                            700: '#1E293B',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle Grid Background for SysAdmin / Cybersecurity aesthetic */
+        .bg-grid-dark {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+        }
+        .bg-grid-light {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1221;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+    </style>
 </head>
-<body>
-	<main>
-	<h1>Portfolio de dean</h1>
-	<p>Étudiant·e en première année de BTS SIO.</p>
-	<p>Je sais publier une maj.</p>
-	<a href="https://www.onisep.fr/">Découvrir les formations</a>
-	</main>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 bg-grid-light dark:bg-grid-dark selection:bg-emerald-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-navy-950/85 border-b border-slate-200 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Terminal Style Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                        <i data-lucide="terminal" class="w-5 h-5"></i>
+                    </div>
+                    <div class="font-mono font-bold text-sm sm:text-base tracking-tight">
+                        <span class="text-emerald-600 dark:text-emerald-400">dean@sisr</span><span class="text-slate-400">:~$</span>
+                        <span class="animate-pulse text-emerald-500">_</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+                    <a href="#apropos" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-navy-800/60 transition">Profil</a>
+                    <a href="#competences" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-navy-800/60 transition">Compétences</a>
+                    <a href="#experiences" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-navy-800/60 transition">Expériences</a>
+                    <a href="#projets" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-navy-800/60 transition">Projets</a>
+                    <a href="#formation" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-navy-800/60 transition">Formation</a>
+                    <a href="#contact" class="ml-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-sm shadow-emerald-500/20 transition">Me contacter</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" aria-label="Basculer le thème clair/sombre" class="p-2.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700/70 transition">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/70">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-4 py-4 space-y-2">
+            <a href="#apropos" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Profil</a>
+            <a href="#competences" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Compétences Techniques</a>
+            <a href="#experiences" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Expériences Professionnelles</a>
+            <a href="#projets" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Projets Techniques</a>
+            <a href="#formation" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Formation & Intérêts</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-center bg-emerald-600 text-white">Proposer un stage</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-24">
+
+        <!-- 1. HERO SECTION -->
+        <section id="apropos" class="relative pt-2 sm:pt-6">
+            <!-- Decorative Glow -->
+            <div class="absolute -top-10 -left-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-20 right-0 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative">
+                <!-- Left Column: Identity & Bio -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Availability Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono font-medium">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        Stage du 24 mai au 4 juillet 2027
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                            DEAN <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-cyan-400">TARTAG</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-200 leading-snug">
+                            Étudiant en BTS SIO option SISR <span class="text-emerald-500 mx-1">|</span> Recherche de Stage en Informatique <span class="text-cyan-600 dark:text-cyan-400">(Support IT, Systèmes & Réseaux)</span>
+                        </p>
+                    </div>
+
+                    <!-- Location Pill -->
+                    <div class="flex flex-wrap items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500"></i>
+                            Pontault-Combault (77340)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-cyan-500"></i>
+                            Lycée René Descartes, Champs-sur-Marne
+                        </span>
+                    </div>
+
+                    <!-- Exact Bio / Accroche -->
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed bg-white/70 dark:bg-navy-900/60 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        Étudiant en 1ère année de BTS SIO option SISR au Lycée René Descartes (Champs-sur-Marne), je suis à la recherche d'un stage en informatique du <strong class="text-slate-900 dark:text-white font-semibold">24 mai au 4 juillet 2027</strong>. Doté d'une solide base technique en support utilisateurs, déploiement de postes (<span class="font-mono text-sm text-emerald-600 dark:text-emerald-400">Intune, Autopilot</span>) et administration <span class="font-mono text-sm text-cyan-600 dark:text-cyan-400">Active Directory</span>, je souhaite contribuer efficacement au maintien et à la performance de votre infrastructure IT.
+                    </p>
+
+                    <!-- Quick Contact Copy Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <button onclick="copyToClipboard('dean.tartag77340@gmail.com', 'Adresse e-mail copiée !')" class="group flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white dark:bg-navy-800 hover:border-emerald-500/60 border border-slate-200 dark:border-slate-700 text-sm font-medium shadow-sm transition-all">
+                            <i data-lucide="mail" class="w-4 h-4 text-emerald-500"></i>
+                            <span class="font-mono text-slate-800 dark:text-slate-200">dean.tartag77340@gmail.com</span>
+                            <span class="p-1 rounded-md bg-slate-100 dark:bg-navy-700 text-slate-500 dark:text-slate-400 group-hover:text-emerald-500 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </button>
+
+                        <button onclick="copyToClipboard('07 69 34 28 48', 'Numéro de téléphone copié !')" class="group flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white dark:bg-navy-800 hover:border-cyan-500/60 border border-slate-200 dark:border-slate-700 text-sm font-medium shadow-sm transition-all">
+                            <i data-lucide="phone" class="w-4 h-4 text-cyan-500"></i>
+                            <span class="font-mono text-slate-800 dark:text-slate-200">07 69 34 28 48</span>
+                            <span class="p-1 rounded-md bg-slate-100 dark:bg-navy-700 text-slate-500 dark:text-slate-400 group-hover:text-cyan-500 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive SysAdmin Terminal Card -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden bg-navy-900 border border-slate-700/80 shadow-2xl shadow-emerald-950/20">
+                        <!-- Window Bar -->
+                        <div class="flex items-center justify-between px-4 py-3 bg-navy-800 border-b border-slate-700/80">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">sysinfo — bash — 80x24</span>
+                            <div class="w-8"></div>
+                        </div>
+                        <!-- Terminal Content -->
+                        <div class="p-5 font-mono text-xs sm:text-sm space-y-3 text-slate-300 leading-relaxed">
+                            <div>
+                                <span class="text-emerald-400">dean@sisr:~$</span> <span class="text-white">cat profil_candidat.json</span>
+                            </div>
+                            <div class="pl-3 border-l-2 border-emerald-500/40 space-y-1.5 text-slate-300">
+                                <p><span class="text-cyan-400">"formation"</span>: <span class="text-amber-300">"BTS SIO 1ère année (Option SISR)"</span>,</p>
+                                <p><span class="text-cyan-400">"baccalaureat"</span>: <span class="text-amber-300">"Bac Pro CIEL — Mention Bien (2026)"</span>,</p>
+                                <p><span class="text-cyan-400">"disponibilite"</span>: <span class="text-emerald-400">"24 mai - 4 juillet 2027"</span>,</p>
+                                <p><span class="text-cyan-400">"localisation"</span>: <span class="text-amber-300">"Pontault-Combault (77) / Île-de-France"</span>,</p>
+                                <p><span class="text-cyan-400">"flotte_geree"</span>: <span class="text-purple-400">"114 iPhone via Apple Business Manager"</span>,</p>
+                                <p><span class="text-cyan-400">"langues"</span>: <span class="text-amber-300">"Anglais (Niveau B1+)"</span></p>
+                            </div>
+                            <div class="pt-2">
+                                <span class="text-emerald-400">dean@sisr:~$</span> <span class="text-white">./check_readiness.sh</span>
+                            </div>
+                            <div class="text-emerald-400 bg-emerald-500/10 px-3 py-2 rounded-lg border border-emerald-500/20">
+                                [OK] Prêt à intégrer votre équipe Support IT / Infra !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. COMPÉTENCES TECHNIQUES -->
+        <section id="competences" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+                <div>
+                    <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-mono text-sm font-semibold mb-1">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                        <span>01. STACK TECHNIQUE</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Compétences Techniques</h2>
+                </div>
+                <!-- Interactive Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2" id="skill-filters">
+                    <button data-filter="all" class="skill-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-600 text-white transition">Toutes</button>
+                    <button data-filter="systemes" class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200/70 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-500/20 transition">Systèmes</button>
+                    <button data-filter="deploiement" class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200/70 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-500/20 transition">Déploiement & MDM</button>
+                    <button data-filter="support" class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200/70 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-500/20 transition">Support & Outils</button>
+                    <button data-filter="reseaux" class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200/70 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-500/20 transition">Réseaux & Virt.</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="skills-grid">
+                <!-- Card 1: Systèmes & Administration -->
+                <div data-category="systemes" class="skill-card group p-6 rounded-2xl bg-white dark:bg-navy-900/80 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-sm transition-all">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                            <i data-lucide="server" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Systèmes & Administration</h3>
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Administration serveurs & postes clients</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Windows Server</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">Active Directory (comptes, groupes, droits)</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Windows 10/11</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Bases Linux</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Déploiement & Flotte Mobile -->
+                <div data-category="deploiement" class="skill-card group p-6 rounded-2xl bg-white dark:bg-navy-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm transition-all">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Déploiement & Flotte Mobile</h3>
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Masterisation, MDM & Provisioning</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">Microsoft Intune (packaging et distribution d'applications)</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Windows Autopilot</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Apple Business Manager (ABM)</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Support & Outils IT -->
+                <div data-category="support" class="skill-card group p-6 rounded-2xl bg-white dark:bg-navy-900/80 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-sm transition-all">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Support & Outils IT</h3>
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Assistance utilisateurs & maintenance</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">Freshservice (ticketing N1/N2)</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">PuTTY</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Robocopy</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">DBAN (effacement sécurisé)</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Print Studio</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Réseaux & Virtualisation -->
+                <div data-category="reseaux" class="skill-card group p-6 rounded-2xl bg-white dark:bg-navy-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm transition-all">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+                            <i data-lucide="network" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Réseaux & Virtualisation</h3>
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Connectivité physique, ToIP & Hyperviseurs</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Brassage RJ45</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Diagnostic réseau</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">Téléphonie sur IP (ToIP)</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">VMware</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">VirtualBox</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EXPÉRIENCES PROFESSIONNELLES -->
+        <section id="experiences" class="space-y-8 scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
+                <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-mono text-sm font-semibold mb-1">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i>
+                    <span>02. PARCOURS TERRAIN</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Expériences Professionnelles</h2>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="relative pl-6 sm:pl-8 border-l-2 border-emerald-500/40 space-y-10">
+
+                <!-- Experience 1: Altares -->
+                <div class="relative group">
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-50 dark:ring-navy-950"></div>
+
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-sm transition-all space-y-5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-semibold mb-2">
+                                    Nov. 2025 - Déc. 2025
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                                    Stagiaire Technicien Support IT — <span class="text-emerald-600 dark:text-emerald-400">Altares - Dun & Bradstreet</span>
+                                </h3>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-navy-800 px-3 py-1.5 rounded-lg self-start">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500"></i>
+                                Puteaux
+                            </div>
+                        </div>
+
+                        <!-- Key Metric Highlight Banner -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 flex items-center gap-3">
+                                <span class="text-xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">114</span>
+                                <span class="text-xs text-slate-600 dark:text-slate-300 font-medium">iPhone enrôlés & gérés sous ABM</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-cyan-500/5 border border-cyan-500/20 flex items-center gap-3">
+                                <span class="text-sm font-bold font-mono text-cyan-600 dark:text-cyan-400">Intune / Autopilot</span>
+                                <span class="text-xs text-slate-600 dark:text-slate-300 font-medium">Déploiement automatisé</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-3">
+                                <span class="text-sm font-bold font-mono text-slate-800 dark:text-white">N1 / N2</span>
+                                <span class="text-xs text-slate-600 dark:text-slate-300 font-medium">Ticketing Freshservice</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Déploiement & Masterisation :</strong> Masterisation et déploiement automatisé de postes via Microsoft Intune et Windows Autopilot ; packaging et distribution d'applications métiers.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Administration Active Directory :</strong> Création de comptes utilisateurs, gestion des groupes de sécurité et attribution des droits d'accès.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Gestion de flotte mobile (MDM) :</strong> Réinitialisation, enrôlement et gestion de <span class="font-semibold text-emerald-600 dark:text-emerald-400">114 iPhone</span> via Apple Business Manager.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Support N1/N2 & Onboarding :</strong> Résolution des incidents et demandes sur Freshservice ; préparation complète des postes et intégration technique des nouveaux collaborateurs.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 2: DGFIP -->
+                <div class="relative group">
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-navy-950"></div>
+
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm transition-all space-y-5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold mb-2">
+                                    Mars 2025 - Mai 2025
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                                    Stagiaire Technicien Support IT — <span class="text-cyan-600 dark:text-cyan-400">DGFIP (Direction Générale des Finances Publiques)</span>
+                                </h3>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-navy-800 px-3 py-1.5 rounded-lg self-start">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-cyan-500"></i>
+                                Bobigny
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Infrastructure Réseau & ToIP :</strong> Opérations de brassage RJ45 en baie, diagnostic de connectivité réseau et installation de postes de téléphonie sur IP (ToIP).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Maintenance & Sécurité :</strong> Migration de données utilisateurs avec Robocopy et effacement sécurisé de supports de stockage via DBAN.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Logistique & Parc informatique :</strong> Gestion des stocks matériels, déménagements informatiques de sites et recyclage d'équipements obsolètes.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. PROJETS TECHNIQUES -->
+        <section id="projets" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-5">
+                <div>
+                    <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-mono text-sm font-semibold mb-1">
+                        <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                        <span>03. RÉALISATIONS & LABS</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Projets Techniques</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono">Cliquez sur un projet pour voir les détails techniques</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Project 1: Infrastructure VPN -->
+                <div onclick="openProjectModal('vpn')" class="cursor-pointer group p-6 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 shadow-sm hover:shadow-lg hover:shadow-emerald-500/5 transition-all flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md">
+                                Sécurité & Réseau <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Infrastructure VPN</h3>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Mise en place et configuration d'un serveur et d'un client VPN sécurisé.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                        <span>Tunneling chiffré • Authentification</span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold group-hover:underline">Inspecter →</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Virtualisation & Multi-OS -->
+                <div onclick="openProjectModal('virtualisation')" class="cursor-pointer group p-6 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 shadow-sm hover:shadow-lg hover:shadow-cyan-500/5 transition-all flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 group-hover:scale-105 transition-transform">
+                                <i data-lucide="layers" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-md">
+                                Systèmes & Lab <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">Virtualisation & Multi-OS</h3>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Création et administration de machines virtuelles (VMware, VirtualBox) et déploiement d'environnements multi-OS (Windows, Linux).
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                        <span>VMware • VirtualBox • Windows / Linux</span>
+                        <span class="text-cyan-600 dark:text-cyan-400 font-semibold group-hover:underline">Inspecter →</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: Assemblage & Hardware PC -->
+                <div onclick="openProjectModal('hardware')" class="cursor-pointer group p-6 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 shadow-sm hover:shadow-lg hover:shadow-emerald-500/5 transition-all flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+                                <i data-lucide="cpu" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md">
+                                Hardware & Parc <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Assemblage & Hardware PC</h3>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Montage complet de configurations PC (CPU, GPU, RAM, stockage) et maintenance matérielle.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                        <span>CPU • GPU • RAM • Diagnostic matériel</span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold group-hover:underline">Inspecter →</span>
+                    </div>
+                </div>
+
+                <!-- Project 4: Prototype Hardware (Souris) -->
+                <div onclick="openProjectModal('prototype')" class="cursor-pointer group p-6 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 shadow-sm hover:shadow-lg hover:shadow-cyan-500/5 transition-all flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 group-hover:scale-105 transition-transform">
+                                <i data-lucide="mouse" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-md">
+                                Électronique & R&D <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">Prototype Hardware (Souris)</h3>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Conception et tests de performance d'un prototype de souris fonctionnel.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                        <span>Conception • Capteurs • Benchmarks</span>
+                        <span class="text-cyan-600 dark:text-cyan-400 font-semibold group-hover:underline">Inspecter →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 & 6. FORMATION + LANGUES & CENTRES D'INTÉRÊT -->
+        <section id="formation" class="grid grid-cols-1 lg:grid-cols-12 gap-8 scroll-mt-24">
+            <!-- Formation Column (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-mono text-sm font-semibold mb-1">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        <span>04. CURSUS ACADÉMIQUE</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Formation</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- BTS SIO -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                                2026 - En cours
+                            </span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Option SISR • 1ère année</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                            BTS SIO — Services Informatiques aux Organisations (Option SISR, 1ère année)
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                            <i data-lucide="building-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                            Lycée René Descartes, Champs-sur-Marne
+                        </p>
+                    </div>
+
+                    <!-- Bac Pro CIEL -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+                                2026
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                                Mention Bien
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                            Baccalauréat Professionnel CIEL (Cybersécurité, Informatique et Réseaux, Électronique)
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                            <i data-lucide="building-2" class="w-4 h-4 text-cyan-500 shrink-0"></i>
+                            Lycée Clément Ader, Tournan-en-Brie
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Langues & Centres d'intérêt Column (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-sm font-semibold mb-1">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>05. PROFIL COMPLÉMENTAIRE</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Langues & Intérêts</h2>
+                </div>
+
+                <!-- Langues Card -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+                            <i data-lucide="languages" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Langues</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Documentation technique & communication</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm font-semibold">
+                            <span class="text-slate-800 dark:text-slate-200">Anglais</span>
+                            <span class="font-mono text-cyan-600 dark:text-cyan-400">Niveau B1+</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-navy-800 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centres d'intérêt Card -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Centres d'intérêt</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Esprit d'équipe & culture</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200/70 dark:border-slate-700/70">
+                            <i data-lucide="gamepad-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Jeux vidéo en équipe (League of Legends)</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200/70 dark:border-slate-700/70">
+                            <i data-lucide="film" class="w-5 h-5 text-cyan-500 shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Cinéma (films & anime)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. INTERACTIVE CONTACT SECTION -->
+        <section id="contact" class="scroll-mt-24">
+            <div class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-900 to-slate-900 border border-slate-700/80 p-6 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden">
+                <!-- Background Decorative Grid & Glow -->
+                <div class="absolute right-0 bottom-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative z-10">
+                    <!-- Left: Direct Contact & Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Disponibilité : 24 mai — 4 juillet 2027
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                            Intéressé par mon profil pour votre équipe IT ?
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            N'hésitez pas à me contacter directement par téléphone, e-mail ou via ce formulaire pour échanger autour d'une opportunité de stage en Support IT, Systèmes & Réseaux.
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <!-- Copy Email Card -->
+                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy-800/90 border border-slate-700">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="truncate">
+                                        <p class="text-xs text-slate-400">Email</p>
+                                        <p class="font-mono text-sm text-white truncate">dean.tartag77340@gmail.com</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('dean.tartag77340@gmail.com', 'Email copié dans le presse-papiers !')" class="ml-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-mono font-semibold text-white shrink-0 transition">
+                                    Copier
+                                </button>
+                            </div>
+
+                            <!-- Copy Phone Card -->
+                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy-800/90 border border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Téléphone</p>
+                                        <p class="font-mono text-sm text-white">07 69 34 28 48</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('07 69 34 28 48', 'Numéro copié dans le presse-papiers !')" class="ml-2 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-mono font-semibold text-white shrink-0 transition">
+                                    Copier
+                                </button>
+                            </div>
+
+                            <!-- Location Card -->
+                            <div class="flex items-center gap-3 p-3.5 rounded-xl bg-navy-800/60 border border-slate-700/70">
+                                <div class="w-9 h-9 rounded-lg bg-slate-700/60 text-slate-300 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Localisation</p>
+                                    <p class="text-sm font-medium text-slate-200">Pontault-Combault (77340) — Mobilité Île-de-France</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Recruiter Internship Proposal Form -->
+                    <div class="lg:col-span-7 bg-navy-800/70 border border-slate-700/90 rounded-2xl p-6 sm:p-7">
+                        <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
+                            Proposer un stage (24 mai - 4 juillet 2027)
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-5">Préparez votre message et ouvrez-le directement dans votre messagerie ou copiez-le en un clic.</p>
+
+                        <form id="recruiter-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="recruiter-name" class="block text-xs font-mono text-slate-300 mb-1.5">Votre nom / Contact *</label>
+                                    <input type="text" id="recruiter-name" required placeholder="Ex: Marie Dupont" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                                </div>
+                                <div>
+                                    <label for="recruiter-company" class="block text-xs font-mono text-slate-300 mb-1.5">Entreprise / Organisation *</label>
+                                    <input type="text" id="recruiter-company" required placeholder="Ex: DSI / ESN / Collectivité" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="recruiter-email" class="block text-xs font-mono text-slate-300 mb-1.5">Votre e-mail professionnel *</label>
+                                    <input type="email" id="recruiter-email" required placeholder="contact@entreprise.fr" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                                </div>
+                                <div>
+                                    <label for="recruiter-domain" class="block text-xs font-mono text-slate-300 mb-1.5">Pôle concerné</label>
+                                    <select id="recruiter-domain" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                                        <option value="Support IT & Proximité (N1/N2)">Support IT & Proximité (N1/N2)</option>
+                                        <option value="Déploiement / Intune / Parc">Déploiement / Intune / Parc</option>
+                                        <option value="Administration Systèmes & Réseaux">Administration Systèmes & Réseaux</option>
+                                        <option value="Infrastructure & Cybersécurité">Infrastructure & Cybersécurité</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="recruiter-message" class="block text-xs font-mono text-slate-300 mb-1.5">Détails de la mission de stage *</label>
+                                <textarea id="recruiter-message" rows="3" required placeholder="Bonjour Dean, votre profil BTS SIO SISR nous intéresse pour un stage du 24 mai au 4 juillet 2027..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"></textarea>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition">
+                                    <i data-lucide="mail-check" class="w-4 h-4"></i>
+                                    Envoyer via ma messagerie
+                                </button>
+                                <button type="button" id="copy-proposal-btn" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition">
+                                    <i data-lucide="clipboard-copy" class="w-4 h-4 text-cyan-400"></i>
+                                    Copier le message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono">
+            <div>
+                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Dean Tartag</span> — Portfolio BTS SIO SISR
+            </div>
+            <div>
+                Recherche de stage : <span class="text-slate-700 dark:text-slate-200">24 mai - 4 juillet 2027</span> • Pontault-Combault (77340)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden transform transition-all">
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-navy-800 border-b border-slate-200 dark:border-slate-700">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-badge" class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Projet</span>
+                </div>
+                <button onclick="closeProjectModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-navy-700 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white"></h3>
+                <p id="modal-description" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Points techniques abordés</h4>
+                    <ul id="modal-points" class="space-y-2 text-sm text-slate-700 dark:text-slate-300"></ul>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-1" id="modal-tags"></div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-navy-800/60 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-sm font-semibold hover:opacity-90 transition">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Dark / Light Theme Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Check saved preference or default to dark mode
+        if (localStorage.getItem('theme') === 'light') {
+            htmlElement.classList.remove('dark');
+        } else {
+            htmlElement.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            const isDark = htmlElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // 2. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Toast Notification System & Clipboard Copy (using document.execCommand('copy') fallback)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'flex items-center gap-2.5 px-4 py-3 rounded-xl bg-navy-900 text-white border border-emerald-500/50 shadow-xl text-sm font-mono transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function copyToClipboard(text, customMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(customMsg || 'Copié dans le presse-papiers !');
+            } catch (err) {
+                showToast('Impossible de copier automatiquement.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 4. Interactive Skills Category Filtering
+        const filterBtns = document.querySelectorAll('.skill-filter-btn');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-600', 'text-white');
+                    b.classList.add('bg-slate-200/70', 'dark:bg-navy-800', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.remove('bg-slate-200/70', 'dark:bg-navy-800', 'text-slate-700', 'dark:text-slate-300');
+                btn.classList.add('bg-emerald-600', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+                skillCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 5. Interactive Project Details Modal
+        const projectsData = {
+            vpn: {
+                badge: 'Sécurité & Réseau',
+                title: 'Infrastructure VPN',
+                description: 'Mise en place et configuration d\'un serveur et d\'un client VPN sécurisé permettant d\'assurer la confidentialité et l\'intégrité des échanges à distance.',
+                points: [
+                    'Déploiement et paramétrage du serveur VPN et génération des certificats/clés.',
+                    'Configuration du poste client et établissement d\'un tunnel chiffré.',
+                    'Vérification du routage réseau, de l\'adresse IP publique et des règles de pare-feu.'
+                ],
+                tags: ['VPN', 'Sécurité Réseau', 'Chiffrement', 'Client/Serveur']
+            },
+            virtualisation: {
+                badge: 'Systèmes & Virtualisation',
+                title: 'Virtualisation & Multi-OS',
+                description: 'Création et administration de machines virtuelles (VMware, VirtualBox) et déploiement d\'environnements multi-OS (Windows, Linux) pour les tests d\'administration système.',
+                points: [
+                    'Installation et configuration d\'hyperviseurs de type 2 (VMware, VirtualBox).',
+                    'Déploiement de systèmes Windows (10/11, Windows Server) et distributions Linux.',
+                    'Gestion des ressources virtuelles (CPU, RAM, disques virtuels), snapshots et réseaux virtuels (NAT, Pont, Réseau interne).'
+                ],
+                tags: ['VMware', 'VirtualBox', 'Windows', 'Linux', 'Multi-OS']
+            },
+            hardware: {
+                badge: 'Hardware & Maintenance',
+                title: 'Assemblage & Hardware PC',
+                description: 'Montage complet de configurations PC (CPU, GPU, RAM, stockage) et maintenance matérielle.',
+                points: [
+                    'Sélection et compatibilité des composants matériels (processeur, carte mère, mémoire vive, carte graphique, SSD/NVMe).',
+                    'Assemblage complet, gestion du flux d\'air et câblage interne.',
+                    'Configuration initiale du BIOS/UEFI, diagnostic de pannes matérielles et installation du système d\'exploitation.'
+                ],
+                tags: ['CPU', 'GPU', 'RAM', 'Stockage', 'Maintenance Matérielle']
+            },
+            prototype: {
+                badge: 'Électronique & Conception',
+                title: 'Prototype Hardware (Souris)',
+                description: 'Conception et tests de performance d\'un prototype de souris fonctionnel.',
+                points: [
+                    'Intégration des composants électroniques (capteur optique, microcontrôleur, switches).',
+                    'Assemblage du châssis et validation de l\'ergonomie matérielle.',
+                    'Réalisation de tests de réactivité, de précision et de fiabilité.'
+                ],
+                tags: ['Prototypage', 'Électronique', 'Tests de performance', 'Hardware']
+            }
+        };
+
+        const modal = document.getElementById('project-modal');
+        function openProjectModal(key) {
+            const data = projectsData[key];
+            if (!data) return;
+
+            document.getElementById('modal-badge').textContent = data.badge;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-description').textContent = data.description;
+
+            const pointsList = document.getElementById('modal-points');
+            pointsList.innerHTML = data.points.map(pt => `
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-500 font-bold mt-0.5">›</span>
+                    <span>${pt}</span>
+                </li>
+            `).join('');
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = data.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${tag}</span>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on outside click or Escape key
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // 6. Recruiter Contact Form Handler
+        const recruiterForm = document.getElementById('recruiter-form');
+        const copyProposalBtn = document.getElementById('copy-proposal-btn');
+
+        function buildRecruiterMessage() {
+            const name = document.getElementById('recruiter-name').value.trim() || '[Votre Nom]';
+            const company = document.getElementById('recruiter-company').value.trim() || '[Votre Entreprise]';
+            const email = document.getElementById('recruiter-email').value.trim() || '[Votre Email]';
+            const domain = document.getElementById('recruiter-domain').value;
+            const msg = document.getElementById('recruiter-message').value.trim() || 'Nous souhaiterions échanger avec vous concernant une opportunité de stage du 24 mai au 4 juillet 2027.';
+
+            return {
+                subject: `Proposition de stage BTS SIO SISR (24 mai - 4 juillet 2027) — ${company}`,
+                body: `Bonjour Dean,\n\nContact : ${name} (${company} - ${email})\nPôle : ${domain}\n\n${msg}\n\nCordialement,\n${name}`
+            };
+        }
+
+        recruiterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const { subject, body } = buildRecruiterMessage();
+            const mailtoLink = `mailto:dean.tartag77340@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            showToast('Ouverture de votre client messagerie...');
+            window.location.href = mailtoLink;
+        });
+
+        copyProposalBtn.addEventListener('click', () => {
+            const { subject, body } = buildRecruiterMessage();
+            copyToClipboard(`Objet : ${subject}\n\n${body}`, 'Message de proposition copié !');
+        });
+    </script>
 </body>
 </html>
